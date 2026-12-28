@@ -139,6 +139,8 @@ class MLP:
 
 
 def softmax(scores):
+    m = max([score.data for score in scores])
+    scores = [x - m for x in scores]
     es = [x.exp() for x in scores]
     sumes = sum(es)
     out = [i/sumes for i in es]
