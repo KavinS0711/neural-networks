@@ -143,3 +143,9 @@ def softmax(scores):
     sumes = sum(es)
     out = [i/sumes for i in es]
     return out
+
+def cross_entropy(scores, ygt):
+    ypred = softmax(scores)
+    p = ypred[ygt]
+    loss = -1*p.log()
+    return loss
