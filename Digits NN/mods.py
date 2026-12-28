@@ -57,6 +57,15 @@ class Value:
         out.backward = _backward
         return out
 
+    def exp(self):
+        x = self.data
+        y = math.exp(x)
+        out = Value(y, (self, ))
+        def _backward():
+            self.grad += y * out.grad
+        out.backward = _backward
+        return out
+
 
     def backprop(self):
         visited = set()
