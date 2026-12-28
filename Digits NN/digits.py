@@ -26,3 +26,16 @@ for run_count in range(1,201):
     for i in nn.parameters():   
         i.data -= 0.1 * i.grad
     print(run_count, loss.data)
+
+# Testing
+total = 0
+correct = 0
+for run_count in test_pairs:
+    preds = nn(run_count[0])
+    l = [pred.data for pred in preds]
+    m = max(l)
+    if l.index(m) == run_count[1]:
+        correct += 1
+    total += 1
+
+print(f"{correct}/{total}")
