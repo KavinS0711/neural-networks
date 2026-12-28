@@ -98,7 +98,7 @@ class Value:
 class neuron:
 
     def __init__(self, nin, istanh = True):
-        self.w = [Value(random.uniform(-1,1)) for _ in range(nin)]
+        self.w = [Value(random.uniform(-1,1)/math.sqrt(nin)) for _ in range(nin)]
         self.b = Value(random.uniform(-1,1))
         self.istanh = istanh
 
