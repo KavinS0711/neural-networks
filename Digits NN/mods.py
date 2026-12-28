@@ -69,6 +69,15 @@ class Value:
     def __truediv__(self, other):
         return self * (other**-1)
 
+    def log(self):
+        x = self.data
+        y = math.log(x)
+        out = Value(y, (self, ))
+        def _backward():
+            self.grad += out.grad / x
+        out.backward = _backward
+        return out
+
 
     def backprop(self):
         visited = set()
