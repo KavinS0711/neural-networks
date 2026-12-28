@@ -136,3 +136,10 @@ class MLP:
 
     def parameters(self):
         return [p for x in self.layers for p in x.parameters()]
+
+
+def softmax(scores):
+    es = [x.exp() for x in scores]
+    sumes = sum(es)
+    out = [i/sumes for i in es]
+    return out
