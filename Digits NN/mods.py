@@ -97,13 +97,14 @@ class Value:
 
 class neuron:
 
-    def __init__(self, nin):
+    def __init__(self, nin, istanh = True):
         self.w = [Value(random.uniform(-1,1)) for _ in range(nin)]
         self.b = Value(random.uniform(-1,1))
+        self.istanh = istanh
 
     def __call__(self, inp):
         x = sum((a*b for a,b in zip(self.w,inp)), self.b)
-        out = x.tanh()
+        out = x.tanh() if self.istanh else x
         return out
 
     def parameters(self):
@@ -111,8 +112,9 @@ class neuron:
 
 
 class Layer:
-    def __init__(self, nin, nout):
-        self.neurons = [neuron(nin) for _ in range(nout)]
+    def __init__(self, nin, nout, istanh=True):
+        self.neurons = [neuron(nin, istanh) for _ in range(nout)]
+        self.istanh = istanh
 
     def __call__(self, inp):
         out = self.neurons[0](inp) if len(self.neurons) == 1 else [n(inp) for n in self.neurons]
@@ -125,7 +127,7 @@ class MLP:
     def __init__(self, nin, nout):
         l = [nin] + nout
         layer_comp = [(l[i],l[i+1]) for i in range(len(nout))]
-        self.layers = [Layer(a,b) for a,b in layer_comp]
+        self.layers = [Layer(layer_comp[i][0],layer_comp[i][1], (i != len(layer_comp) - 1)) for i in range(len(layer_comp))]
 
     def __call__(self, inp):
         for i in self.layers:
@@ -134,4 +136,3 @@ class MLP:
 
     def parameters(self):
         return [p for x in self.layers for p in x.parameters()]
-
