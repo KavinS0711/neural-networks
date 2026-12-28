@@ -66,6 +66,9 @@ class Value:
         out.backward = _backward
         return out
 
+    def __truediv__(self, other):
+        return self * (other**-1)
+
 
     def backprop(self):
         visited = set()
