@@ -72,3 +72,45 @@ class Value:
         self.grad = 1.0
         for i in topo[::-1]:
             i.backward()
+
+
+class neuron:
+
+    def __init__(self, nin):
+        self.w = [Value(random.uniform(-1,1)) for _ in range(nin)]
+        self.b = Value(random.uniform(-1,1))
+
+    def __call__(self, inp):
+        x = sum((a*b for a,b in zip(self.w,inp)), self.b)
+        out = x.tanh()
+        return out
+
+    def parameters(self):
+        return self.w + [self.b]
+
+
+class Layer:
+    def __init__(self, nin, nout):
+        self.neurons = [neuron(nin) for _ in range(nout)]
+
+    def __call__(self, inp):
+        out = self.neurons[0](inp) if len(self.neurons) == 1 else [n(inp) for n in self.neurons]
+        return out
+
+    def parameters(self):
+        return [p for x in self.neurons for p in x.parameters()]
+
+class MLP:
+    def __init__(self, nin, nout):
+        l = [nin] + nout
+        layer_comp = [(l[i],l[i+1]) for i in range(len(nout))]
+        self.layers = [Layer(a,b) for a,b in layer_comp]
+
+    def __call__(self, inp):
+        for i in self.layers:
+            inp = i(inp)
+        return inp
+
+    def parameters(self):
+        return [p for x in self.layers for p in x.parameters()]
+
