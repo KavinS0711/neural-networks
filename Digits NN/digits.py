@@ -27,15 +27,33 @@ for run_count in range(1,1001):
         i.data -= 0.25 * i.grad
     print(run_count, loss.data)
 
-# Testing
-total = 0
-correct = 0
-for run_count in test_pairs:
-    preds = nn(run_count[0])
-    l = [pred.data for pred in preds]
-    m = max(l)
-    if l.index(m) == run_count[1]:
-        correct += 1
-    total += 1
 
-print(f"{correct}/{total}")
+# Testing
+correct = [0] * 10
+total = [0] * 10
+for x, y in test_pairs:
+    l = [score.data for score in nn(x)]
+    guess = l.index(max(l))
+    total[y] += 1
+    if guess == y:
+        correct[y] += 1
+
+# Results
+print()
+print("=" * 44)
+print("  HANDWRITTEN DIGIT RECOGNISER")
+print("  built from scratch, no PyTorch")
+print("=" * 44)
+print("  Network    : 64 -> 32 -> 10")
+print(f"  Parameters : {len(nn.parameters())}")
+print(f"  Steps      : {run_count}")
+print(f"  Final loss : {loss.data:.4f}")
+print("-" * 44)
+print("  Digit     Correct     Accuracy")
+for d in range(10):
+    score = f"{correct[d]}/{total[d]}"
+    print(f"    {d}       {score:>7}      {100 * correct[d] / total[d]:5.1f}%")
+print("-" * 44)
+score = f"{sum(correct)}/{sum(total)}"
+print(f"  TOTAL     {score:>7}      {100 * sum(correct) / sum(total):5.1f}%")
+print("=" * 44)
