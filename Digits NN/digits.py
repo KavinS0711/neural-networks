@@ -15,7 +15,7 @@ nn = MLP(64, [32, 10])
 
 
 # Training
-for run_count in range(1,201):
+for run_count in range(1,1001):
     batch = random.sample(train_pairs,32)
     losses = [cross_entropy(nn(i[0]), i[1]) for i in batch]
     loss = sum(losses)/32
@@ -24,7 +24,7 @@ for run_count in range(1,201):
         i.grad = 0.0
     loss.backprop()
     for i in nn.parameters():   
-        i.data -= 0.1 * i.grad
+        i.data -= 0.25 * i.grad
     print(run_count, loss.data)
 
 # Testing
