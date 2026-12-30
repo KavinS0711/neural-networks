@@ -30,7 +30,7 @@ The network has 64 inputs (one per pixel), 32 hidden `tanh` neurons and 10 outpu
 
 The data is scikit-learn's [digits dataset](https://scikit-learn.org/stable/datasets/toy_dataset.html#digits-dataset): 1,797 images, shuffled and split into 1,437 for training and 360 for testing. The shuffle and the starting weights are random, so the score changes a little each run. Three runs gave 350, 349 and 350 out of 360.
 
-To run (needs `numpy` and `scikit-learn`, and takes a few minutes because the engine works on one number at a time):
+To run (needs `numpy` and `scikit-learn`, and takes about 40 minutes because the engine works on one number at a time):
 
 ```
 python "Digits NN/digits.py"
@@ -38,5 +38,5 @@ python "Digits NN/digits.py"
 
 ## Next
 
+- CNN on the same 8x8 digits
 - NumPy version with matrix backprop
-- CNN
